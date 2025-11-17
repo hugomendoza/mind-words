@@ -45,22 +45,6 @@ mvn test
 mvn javadoc:javadoc
 ```
 
-```bash
-mvn clean compile
-```
-
-### 3. Ejecutar las pruebas unitarias
-
-```bash
-mvn test
-```
-
-### 4. Generar documentación Javadoc
-
-```bash
-mvn javadoc:javadoc
-```
-
 > [!NOTE]
 > Para consultar la documentación de JavaDoc ingresa a la siguiente ruta dentro del proyecto
 
