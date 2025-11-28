@@ -32,13 +32,26 @@ public class SceneManager {
      * @param fxmlPath Ruta relativa al archivo FXML (ej: "/com/mindwords/fxml/MainMenu.fxml")
      */
     public void switchScene(String fxmlPath) {
-        try {
-            Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource(fxmlPath)));
-            Scene scene = new Scene(root);
-            
-            // Aplicar estilos globales si es necesario, aunque ya están en el FXML
-            // scene.getStylesheets().add(getClass().getResource("/com/mindwords/css/styles.css").toExternalForm());
+        switchScene(fxmlPath, null);
+    }
 
+    /**
+     * Cambia la escena actual y permite configurar el controlador.
+     * @param fxmlPath Ruta relativa al archivo FXML
+     * @param controllerSetup Consumer para configurar el controlador (puede ser null)
+     * @param <T> Tipo del controlador
+     */
+    public <T> void switchScene(String fxmlPath, java.util.function.Consumer<T> controllerSetup) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+            Parent root = loader.load();
+
+            if (controllerSetup != null) {
+                T controller = loader.getController();
+                controllerSetup.accept(controller);
+            }
+
+            Scene scene = new Scene(root);
             primaryStage.setScene(scene);
             primaryStage.show();
         } catch (IOException e) {

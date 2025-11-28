@@ -40,11 +40,8 @@ public class MainMenuController {
     }
 
     private void startGame(DifficultyLevel level) {
-        // Aquí se implementará la transición a la escena de juego
-        // Por ahora, solo imprimimos en consola
-        System.out.println("Iniciando juego con dificultad: " + level);
-        
-        // TODO: Implementar cambio a escena de juego
-        // SceneManager.getInstance().switchScene("/com/mindwords/fxml/GameScene.fxml");
+        SceneManager.getInstance().switchScene("/com/mindwords/fxml/GameScene.fxml", 
+            (GameSceneController controller) -> controller.initializeGame(level)
+        );
     }
 }
