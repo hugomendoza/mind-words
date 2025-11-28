@@ -1,25 +1,35 @@
 package com.mindwords;
 
-import com.mindwords.view.GameView;
+import com.mindwords.view.SceneManager;
+import javafx.application.Application;
+import javafx.stage.Stage;
 
 /**
  * <strong>Main</strong>
  * 
  * <p>
- * Clase principal que inicia la aplicación MindWords. Esta clase contiene el
- * método
- * main que arranca el flujo del juego.
+ * Clase principal que inicia la aplicación MindWords con JavaFX.
  * </p>
  */
-public class Main {
+public class Main extends Application {
+
+    @Override
+    public void start(Stage primaryStage) {
+        primaryStage.setTitle("MindWords - Cultura Matemática");
+        
+        // Configurar SceneManager
+        SceneManager.getInstance().setPrimaryStage(primaryStage);
+        
+        // Cargar Menú Principal
+        SceneManager.getInstance().switchScene("/com/mindwords/fxml/MainMenu.fxml");
+    }
 
     /**
      * Método principal que inicia la aplicación
      * 
-     * @param args argumentos de línea de comandos (no utilizados)
+     * @param args argumentos de línea de comandos
      */
     public static void main(String[] args) {
-        GameView gameView = new GameView();
-        gameView.startGame();
+        launch(args);
     }
 }

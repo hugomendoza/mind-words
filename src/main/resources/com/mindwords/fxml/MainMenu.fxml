@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mindwords.controller.MainMenuController" styleClass="main-container" stylesheets="@../css/styles.css">
+    <padding>
+        <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+    </padding>
+
+    <!-- Título Principal -->
+    <Label text="MindWords" styleClass="title-label">
+        <font>
+            <Font name="System Bold" size="48.0" />
+        </font>
+    </Label>
+
+    <!-- Subtítulo -->
+    <Label text="Cultura Matemática" styleClass="subtitle-label">
+        <font>
+            <Font size="24.0" />
+        </font>
+    </Label>
+
+    <!-- Descripción -->
+    <Label text="Descifra conceptos matemáticos ordenando letras" styleClass="description-label">
+        <font>
+            <Font size="16.0" />
+        </font>
+        <VBox.margin>
+            <Insets bottom="20.0" />
+        </VBox.margin>
+    </Label>
+
+    <!-- Caja de Reglas -->
+    <VBox styleClass="rules-box" maxWidth="600">
+        <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+        </padding>
+        <Label text="Reglas del Juego:" styleClass="rules-title">
+            <font>
+                <Font name="System Bold" size="18.0" />
+            </font>
+            <VBox.margin>
+                <Insets bottom="10.0" />
+            </VBox.margin>
+        </Label>
+        <Label text="• Tienes 3 VIDAS para toda la sesión" styleClass="rules-text" />
+        <Label text="• Cada palabra tiene 30 segundos" styleClass="rules-text" />
+        <Label text="• 100 puntos por cada acierto" styleClass="rules-text" />
+        <Label text="• Pierdes 1 vida si fallas o se acaba el tiempo" styleClass="rules-text" />
+        <Label text="• Sin vidas = volver a seleccionar nivel" styleClass="rules-text" />
+    </VBox>
+
+    <!-- Selección de Nivel -->
+    <Label text="Selecciona nivel:" styleClass="select-level-label">
+        <font>
+            <Font name="System Bold" size="20.0" />
+        </font>
+        <VBox.margin>
+            <Insets top="20.0" bottom="10.0"/>
+        </VBox.margin>
+    </Label>
+
+    <Button fx:id="btnBeginner" text="PRINCIPIANTE (4-5 letras)" onAction="#onBeginnerClicked" styleClass="btn-beginner" maxWidth="500" prefHeight="50"/>
+    <Button fx:id="btnIntermediate" text="INTERMEDIO (6-7 letras)" onAction="#onIntermediateClicked" styleClass="btn-intermediate" maxWidth="500" prefHeight="50"/>
+    <Button fx:id="btnAdvanced" text="AVANZADO (7-8 letras)" onAction="#onAdvancedClicked" styleClass="btn-advanced" maxWidth="500" prefHeight="50"/>
+
+</VBox>
